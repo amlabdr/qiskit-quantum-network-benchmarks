@@ -6,23 +6,11 @@ from typing import Dict
 
 from qiskit import ClassicalRegister, QuantumCircuit, QuantumRegister, transpile
 from qiskit_aer import AerSimulator
+from qiskit_aer.noise import NoiseModel
 
 
 def build_entanglement_swapping_circuit(apply_corrections: bool = True, measure: bool = True) -> QuantumCircuit:
-    """Build a 4-qubit entanglement swapping circuit.
-
-    Layout:
-        q0 ---\
-              Bell pair A
-        q1 ---/
-
-        q2 ---\
-              Bell pair B
-        q3 ---/
-
-    Bell-state measurement is done on q1 and q2. After feed-forward,
-    q0 and q3 should be entangled.
-    """
+    """Build a 4-qubit entanglement swapping circuit."""
     q = QuantumRegister(4, "q")
     b0 = ClassicalRegister(1, "b0")
     b1 = ClassicalRegister(1, "b1")
@@ -52,10 +40,13 @@ def build_entanglement_swapping_circuit(apply_corrections: bool = True, measure:
 
 
 def run_entanglement_swapping(
-    shots: int = 4096, seed: int | None = 42, apply_corrections: bool = True
+    shots: int = 4096,
+    seed: int | None = 42,
+    apply_corrections: bool = True,
+    noise_model: NoiseModel | None = None,
 ) -> Dict[str, Dict[str, int] | float]:
     """Execute entanglement swapping and report BSM/remote correlations."""
-    simulator = AerSimulator(seed_simulator=seed)
+    simulator = AerSimulator(seed_simulator=seed, noise_model=noise_model)
     circuit = build_entanglement_swapping_circuit(apply_corrections=apply_corrections, measure=True)
     compiled = transpile(circuit, simulator)
     result = simulator.run(compiled, shots=shots).result()
