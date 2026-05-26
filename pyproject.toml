@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "qiskit-quantum-network-benchmarks"
+version = "0.1.0"
+description = "Qiskit benchmark suite for core quantum networking primitives"
+readme = "README.md"
+requires-python = ">=3.10"
+license = {file = "LICENSE"}
+authors = [
+  {name = "Your Name"}
+]
+dependencies = [
+  "qiskit>=1.2",
+  "qiskit-aer>=0.15",
+  "numpy>=1.26",
+  "pandas>=2.2",
+  "matplotlib>=3.8"
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8.2"
+]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
