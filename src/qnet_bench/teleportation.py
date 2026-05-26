@@ -48,8 +48,10 @@ def build_teleportation_circuit(
     circuit.measure(0, m0[0])
     circuit.measure(1, m1[0])
 
-    circuit.x(2).c_if(m1, 1)
-    circuit.z(2).c_if(m0, 1)
+    with circuit.if_test((m1[0], 1)):
+        circuit.x(2)
+    with circuit.if_test((m0[0], 1)):
+        circuit.z(2)
 
     if measure:
         circuit.measure(2, out[0])

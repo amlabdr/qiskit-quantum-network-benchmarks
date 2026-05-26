@@ -29,8 +29,10 @@ def build_entanglement_swapping_circuit(apply_corrections: bool = True, measure:
     circuit.measure(2, b1[0])
 
     if apply_corrections:
-        circuit.x(3).c_if(b1, 1)
-        circuit.z(3).c_if(b0, 1)
+        with circuit.if_test((b1[0], 1)):
+            circuit.x(3)
+        with circuit.if_test((b0[0], 1)):
+            circuit.z(3)
 
     if measure:
         circuit.measure(0, r[0])

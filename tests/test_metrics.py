@@ -15,7 +15,7 @@ from qnet_bench.noise_models import create_noise_model
 
 def test_success_rate_and_l1_distance() -> None:
     assert success_rate(90, 100) == 0.9
-    assert l1_distance_binary(0.45, 0.5) == 0.05
+    assert abs(l1_distance_binary(0.45, 0.5) - 0.05) < 1e-12
 
 
 def test_fidelity_and_correlation_from_counts() -> None:
