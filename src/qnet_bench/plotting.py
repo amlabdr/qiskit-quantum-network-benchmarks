@@ -4,8 +4,12 @@ from __future__ import annotations
 
 from pathlib import Path
 
-import matplotlib.pyplot as plt
+import matplotlib
 import pandas as pd
+
+# Use a non-interactive backend so scripts work in headless/local terminal envs.
+matplotlib.use("Agg")
+import matplotlib.pyplot as plt
 
 
 def plot_noise_sweep(df: pd.DataFrame, output_path: str | Path) -> Path:
